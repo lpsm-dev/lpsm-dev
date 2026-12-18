@@ -1,14 +1,14 @@
 {
   "en": {
     "whoami": [
-      "Lucca Matos - cloud & platform engineer who lives in the terminal.",
-      "I build automation for cloud operations, DevSecOps and AI agents.",
-      "Big on infrastructure as code, CI/CD and making boring ops disappear."
+      "Lucca Matos - Cloud Operations Lead based in Brazil.",
+      "I lead cloud operations and build AI platforms for engineering teams.",
+      "I design how agents gather evidence and where people make the final call."
     ],
     "now": [
-      "Building AI agent platforms for cloud operations (Bedrock, MCP).",
-      "Embedding security into pipelines: SAST, SCA, secrets and IaC scanning.",
-      "Exploring platform engineering and internal developer platforms."
+      "Building AI agents that investigate cloud costs and operational issues.",
+      "Sharing permissions, rules and tests across coding assistants.",
+      "Turning recurring operational tasks into tools other teams can use."
     ],
     "languages": [
       "Go",
@@ -38,6 +38,7 @@
     ],
     "certifications": [
       "AWS Certified DevOps Engineer - Professional",
+      "Google Cloud - Professional Cloud DevOps Engineer",
       "AWS Certified Security - Specialty",
       "AWS Certified Solutions Architect - Associate",
       "AWS Certified SysOps Administrator - Associate",
@@ -51,7 +52,7 @@
       "HashiCorp Certified: Terraform Associate (004)",
       "HashiCorp Certified: Terraform Associate (002)",
       "GitHub Foundations",
-      "26 verified badges - credly.com/users/lucca-matos"
+      "28 verified badges - credly.com/users/lucca-matos"
     ],
     "interests": [
       "Adventure sports",
@@ -68,14 +69,14 @@
   },
   "pt": {
     "whoami": [
-      "Lucca Matos - engenheiro de cloud & plataforma que vive no terminal.",
-      "Construo automação para operações cloud, DevSecOps e agentes de IA.",
-      "Fã de infraestrutura como código, CI/CD e de fazer op chato sumir."
+      "Lucca Matos - Cloud Operations Lead em Brasília.",
+      "Lidero operações em nuvem e construo plataformas de IA para equipes de engenharia.",
+      "Defino como os agentes reúnem evidências e quando a decisão cabe a uma pessoa."
     ],
     "agora": [
-      "Construindo plataformas de agentes de IA para operações cloud (Bedrock, MCP).",
-      "Colocando segurança nas pipelines: SAST, SCA, secrets e scan de IaC.",
-      "Explorando platform engineering e internal developer platforms."
+      "Desenvolvo agentes para investigar custos e problemas em nuvem.",
+      "Padronizo permissões, regras e testes entre assistentes de programação.",
+      "Transformo tarefas recorrentes em ferramentas que outras equipes conseguem usar."
     ],
     "linguagens": [
       "Go",
@@ -105,6 +106,7 @@
     ],
     "certificações": [
       "AWS Certified DevOps Engineer - Professional",
+      "Google Cloud - Professional Cloud DevOps Engineer",
       "AWS Certified Security - Specialty",
       "AWS Certified Solutions Architect - Associate",
       "AWS Certified SysOps Administrator - Associate",
@@ -118,7 +120,7 @@
       "HashiCorp Certified: Terraform Associate (004)",
       "HashiCorp Certified: Terraform Associate (002)",
       "GitHub Foundations",
-      "26 badges verificados - credly.com/users/lucca-matos"
+      "28 badges verificados - credly.com/users/lucca-matos"
     ],
     "interesses": [
       "Esportes de aventura",

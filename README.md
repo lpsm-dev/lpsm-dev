@@ -1,6 +1,6 @@
 # lpsm-dev
 
-<samp>DevOps · Cloud · AI Agents · Automation · Open Source</samp>
+<samp>Cloud Operations Lead · Platform Engineering · Applied AI</samp>
 
 [![followers](https://img.shields.io/github/followers/lpsm-dev?style=flat-square&labelColor=black&color=white&label=follow)](https://github.com/lpsm-dev)
 [![stars](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github-star-counter.workers.dev%2Fuser%2Flpsm-dev&query=%24.stars&style=flat-square&labelColor=black&color=white&label=stars)](https://github.com/lpsm-dev?tab=repositories&sort=stargazers)
@@ -13,39 +13,19 @@ $ npx lpsm-dev   # interactive resume card in your terminal
 
 ## `$ cat about.txt`
 
-<samp>
-Hi, I'm Lucca - a Brazil-based engineer who turns manual operations into code.
-My day-to-day is the path from commit to production: Kubernetes, Terraform and
-CI/CD pipelines on AWS. Lately I've been teaching AI agents to operate cloud
-infrastructure with me - MCP servers, Bedrock and multi-tenant platforms.
-14 certifications later, the lessons keep shipping as open-source tools.
-</samp>
+<!-- gen:bio:start -->
+Lucca Matos - Cloud Operations Lead based in Brazil. I lead cloud operations and build AI platforms for engineering teams. I design how agents gather evidence and where people make the final call.
+<!-- gen:bio:end -->
+
+[Engineering notes in Portuguese](https://blog.lpsm.cloud/) · [Verified credentials](https://www.credly.com/users/lucca-matos)
 
 ## `$ whoami`
 
-```go
-package main
-
-import "fmt"
-
-type Bio map[string]string
-
-func main() {
-    for k, v := range GetBio() {
-        fmt.Printf("%+v: %+v\n", k, v)
-    }
-}
-
-func GetBio() Bio {
-    return Bio{
-        "- 🔧 what I build":        "CLIs, pipelines and IaC that remove humans from deploys",
-        "- 🤖 lately shipping":     "AI agents, MCP tooling and multi-tenant cloud platforms",
-        "- 📜 proof":               "14 verified certifications (AWS, Kubernetes, Terraform)",
-        "- 🌱 currently learning":  "Rust, Blockchain, CyberSecurity",
-        "- 💬 ask me about":        "DevOps, Kubernetes, CI/CD, IaC, FinOps, AI agents",
-    }
-}
-```
+<!-- gen:focus:start -->
+- Building AI agents that investigate cloud costs and operational issues.
+- Sharing permissions, rules and tests across coding assistants.
+- Turning recurring operational tasks into tools other teams can use.
+<!-- gen:focus:end -->
 
 ## `$ interests`
 
@@ -113,17 +93,18 @@ My registry-pruning tool [drprune](https://github.com/lpsm-dev/drprune) needed t
 ## `$ certifications`
 
 <!-- gen:certifications:start -->
-<samp>26 verified badges on [credly](https://www.credly.com/users/lucca-matos)</samp>
+<samp>28 verified badges on [credly](https://www.credly.com/users/lucca-matos)</samp>
 
 <p align="center">
   <a href="https://www.credly.com/badges/1f622842-f7c4-4fbb-81d0-ee345eade037/public_url"><img alt="AWS Certified DevOps Engineer - Professional" src="https://images.credly.com/size/150x150/images/bd31ef42-d460-493e-8503-39592aaf0458/image.png" width="110"></a>
+  <a href="https://www.credly.com/badges/cc5df846-e589-4e3c-9b07-fc675bb8725d/public_url"><img alt="Google Cloud - Professional Cloud DevOps Engineer" src="https://images.credly.com/size/150x150/images/33f08b7e-fa6a-41cd-810a-21cc1c336f6d/image.png" width="110"></a>
   <a href="https://www.credly.com/badges/7d9c27b9-f300-4faf-b5a5-57508e7e362f/public_url"><img alt="AWS Certified Security - Specialty" src="https://images.credly.com/size/150x150/images/53acdae5-d69f-4dda-b650-d02ed7a50dd7/image.png" width="110"></a>
   <a href="https://www.credly.com/badges/eba53ed6-5eb4-4f15-8b8d-fb8e30288a5e/public_url"><img alt="AWS Certified Solutions Architect - Associate" src="https://images.credly.com/size/150x150/images/0e284c3f-5164-4b21-8660-0d84737941bc/image.png" width="110"></a>
   <a href="https://www.credly.com/badges/04098c67-f89d-4372-b248-3fe85a3fcd86/public_url"><img alt="AWS Certified SysOps Administrator - Associate" src="https://images.credly.com/size/150x150/images/f0d3fbb9-bfa7-4017-9989-7bde8eaf42b1/image.png" width="110"></a>
-  <a href="https://www.credly.com/badges/ddb545d2-3044-4eb7-b48a-f3f4b07df8ee/public_url"><img alt="AWS Certified AI Practitioner" src="https://images.credly.com/size/150x150/images/4d4693bb-530e-4bca-9327-de07f3aa2348/image.png" width="110"></a>
 </p>
 
 <p align="center">
+  <a href="https://www.credly.com/badges/ddb545d2-3044-4eb7-b48a-f3f4b07df8ee/public_url"><img alt="AWS Certified AI Practitioner" src="https://images.credly.com/size/150x150/images/4d4693bb-530e-4bca-9327-de07f3aa2348/image.png" width="110"></a>
   <a href="https://www.credly.com/badges/2027791d-c718-4a44-bdfb-c199dc4dfa41/public_url"><img alt="AWS Certified Cloud Practitioner" src="https://images.credly.com/size/150x150/images/00634f82-b07f-4bbd-a6bb-53de397fc3a6/image.png" width="110"></a>
   <a href="https://www.credly.com/badges/26d70dd2-b56b-4341-8131-8834b37bc666/public_url"><img alt="CKAD: Certified Kubernetes Application Developer" src="https://images.credly.com/size/150x150/images/cc8adc83-1dc6-4d57-8e20-22171247e052/blob" width="110"></a>
   <a href="https://www.credly.com/badges/fb86997b-b952-45c6-b209-cade8a42912f/public_url"><img alt="KCSA: Kubernetes and Cloud Native Security Associate" src="https://images.credly.com/size/150x150/images/67dd8a95-8876-4051-9cb9-3d97c204f85a/image.png" width="110"></a>
@@ -134,11 +115,8 @@ My registry-pruning tool [drprune](https://github.com/lpsm-dev/drprune) needed t
   <a href="https://www.credly.com/badges/f8eb8971-ae9c-407f-9d78-19913e80c672/public_url"><img alt="PCA: Prometheus Certified Associate" src="https://images.credly.com/size/150x150/images/c34436dc-1cfd-4125-a862-35f9c86ca17f/image.png" width="110"></a>
   <a href="https://www.credly.com/badges/4a69cc85-24c0-49d5-a580-f31c23aaec1b/public_url"><img alt="CAPA: Certified Argo Project Associate" src="https://images.credly.com/size/150x150/images/12624f9e-6b4a-43f0-b7a2-afb2c6cf8059/image.png" width="110"></a>
   <a href="https://www.credly.com/badges/a6d780cc-5462-49df-9641-cd9f3be86a6b/public_url"><img alt="HashiCorp Certified: Terraform Associate (004)" src="https://images.credly.com/size/150x150/images/0e717fa5-93a1-4203-964c-051b4734b7eb/blob" width="110"></a>
-</p>
-
-<p align="center">
   <a href="https://www.credly.com/badges/1efaf3e3-2681-435e-ab88-49d1f00e8ff7/public_url"><img alt="HashiCorp Certified: Terraform Associate (002)" src="https://images.credly.com/size/150x150/images/cd038261-9d1c-4792-bc62-3a3b5bda175c/blob" width="110"></a>
-  <a href="https://www.credly.com/badges/7f10e522-85f3-4b0b-8a24-9e021965355a/public_url"><img alt="GitHub Foundations" src="https://images.credly.com/size/150x150/images/024d0122-724d-4c5a-bd83-cfe3c4b7a073/image.png" width="110"></a>
+  <a href="https://www.credly.com/badges/add020e5-85ae-48c6-9eb5-9b47f0752c0c/public_url"><img alt="GitHub Foundations" src="https://images.credly.com/size/150x150/images/024d0122-724d-4c5a-bd83-cfe3c4b7a073/image.png" width="110"></a>
 </p>
 <!-- gen:certifications:end -->
 
@@ -153,6 +131,7 @@ My registry-pruning tool [drprune](https://github.com/lpsm-dev/drprune) needed t
 | LFS169: Introduction to GitOps | Linux Foundation | [credly](https://www.credly.com/badges/aa2e991c-555f-4228-b9b7-3354039dc0cb/public_url) |
 | SC102: Source Control Management with Git | Linux Foundation | [credly](https://www.credly.com/badges/9a43b812-c467-49aa-b584-59ee8a808d2e/public_url) |
 | Fundamentals for Kyverno | Nirmata | [credly](https://www.credly.com/badges/209e49f5-5976-4985-a69c-f1318e3c2df1/public_url) |
+| AWS Partner: Business Value Realization (BVR) Essentials | AWS | [credly](https://www.credly.com/badges/162767d8-f7ba-4c64-aecd-dfaf54f2200d/public_url) |
 | AWS Certified AI Practitioner Early Adopter | AWS | [credly](https://www.credly.com/badges/87aab871-6a80-489f-ae96-28d87e1aeec5/public_url) |
 | AWS Educate Introduction to Generative AI | AWS | [credly](https://www.credly.com/badges/5bb8cac7-408a-4d05-a4e2-b701e3adb675/public_url) |
 | Terraform Technical Sales Intermediate | IBM | [credly](https://www.credly.com/badges/ddcb8dec-4ab1-4fc1-84b9-a8fe114f5fe9/public_url) |

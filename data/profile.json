@@ -1,14 +1,14 @@
 {
   "en": {
     "whoami": [
-      "Lucca Matos - cloud & platform engineer who lives in the terminal.",
-      "I build automation for cloud operations, DevSecOps and AI agents.",
-      "Big on infrastructure as code, CI/CD and making boring ops disappear."
+      "Lucca Matos - Cloud Operations Lead based in Brazil.",
+      "I lead cloud operations and build AI platforms for engineering teams.",
+      "I design how agents gather evidence and where people make the final call."
     ],
     "now": [
-      "Building AI agent platforms for cloud operations (Bedrock, MCP).",
-      "Embedding security into pipelines: SAST, SCA, secrets and IaC scanning.",
-      "Exploring platform engineering and internal developer platforms."
+      "Building AI agents that investigate cloud costs and operational issues.",
+      "Sharing permissions, rules and tests across coding assistants.",
+      "Turning recurring operational tasks into tools other teams can use."
     ],
     "languages": [
       "Go",
@@ -32,14 +32,14 @@
   },
   "pt": {
     "whoami": [
-      "Lucca Matos - engenheiro de cloud & plataforma que vive no terminal.",
-      "Construo automação para operações cloud, DevSecOps e agentes de IA.",
-      "Fã de infraestrutura como código, CI/CD e de fazer op chato sumir."
+      "Lucca Matos - Cloud Operations Lead em Brasília.",
+      "Lidero operações em nuvem e construo plataformas de IA para equipes de engenharia.",
+      "Defino como os agentes reúnem evidências e quando a decisão cabe a uma pessoa."
     ],
     "agora": [
-      "Construindo plataformas de agentes de IA para operações cloud (Bedrock, MCP).",
-      "Colocando segurança nas pipelines: SAST, SCA, secrets e scan de IaC.",
-      "Explorando platform engineering e internal developer platforms."
+      "Desenvolvo agentes para investigar custos e problemas em nuvem.",
+      "Padronizo permissões, regras e testes entre assistentes de programação.",
+      "Transformo tarefas recorrentes em ferramentas que outras equipes conseguem usar."
     ],
     "linguagens": [
       "Go",
@@ -242,22 +242,26 @@
   ],
   "certifications": {
     "credly": "https://www.credly.com/users/lucca-matos",
-    "count": 26,
+    "count": 28,
     "note": {
       "en": "verified badges",
       "pt": "badges verificados"
     },
     "rows": [
       5,
-      4,
-      3,
-      2
+      5,
+      5
     ],
     "items": [
       {
         "name": "AWS Certified DevOps Engineer - Professional",
         "badge": "https://www.credly.com/badges/1f622842-f7c4-4fbb-81d0-ee345eade037/public_url",
         "image": "https://images.credly.com/size/150x150/images/bd31ef42-d460-493e-8503-39592aaf0458/image.png"
+      },
+      {
+        "name": "Google Cloud - Professional Cloud DevOps Engineer",
+        "badge": "https://www.credly.com/badges/cc5df846-e589-4e3c-9b07-fc675bb8725d/public_url",
+        "image": "https://images.credly.com/size/150x150/images/33f08b7e-fa6a-41cd-810a-21cc1c336f6d/image.png"
       },
       {
         "name": "AWS Certified Security - Specialty",
@@ -321,7 +325,7 @@
       },
       {
         "name": "GitHub Foundations",
-        "badge": "https://www.credly.com/badges/7f10e522-85f3-4b0b-8a24-9e021965355a/public_url",
+        "badge": "https://www.credly.com/badges/add020e5-85ae-48c6-9eb5-9b47f0752c0c/public_url",
         "image": "https://images.credly.com/size/150x150/images/024d0122-724d-4c5a-bd83-cfe3c4b7a073/image.png"
       }
     ]

@@ -33,6 +33,9 @@ const renderPinned = () =>
 
 function renderCerts() {
   const c = data.certifications;
+  if (c.rows.reduce((sum, size) => sum + size, 0) !== c.items.length) {
+    throw new Error('certifications.rows must display every item exactly once');
+  }
   const lines = [`<samp>${c.count} verified badges on [credly](${c.credly})</samp>`, ''];
   let i = 0;
   for (const size of c.rows) {
@@ -142,6 +145,8 @@ function replaceSection(md, key, content) {
 }
 
 let readme = readFileSync(root + 'README.md', 'utf8');
+readme = replaceSection(readme, 'bio', data.en.whoami.join(' '));
+readme = replaceSection(readme, 'focus', data.en.now.map((item) => `- ${item}`).join('\n'));
 readme = replaceSection(readme, 'stack', renderStack());
 readme = replaceSection(readme, 'pinned', renderPinned());
 readme = replaceSection(readme, 'certifications', renderCerts());

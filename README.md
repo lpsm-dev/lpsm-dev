@@ -17,7 +17,7 @@ $ npx lpsm-dev   # interactive resume card in your terminal
 Lucca Matos - Cloud Operations Lead based in Brazil. I lead cloud operations and build AI platforms for engineering teams. I design how agents gather evidence and where people make the final call.
 <!-- gen:bio:end -->
 
-[Engineering notes in Portuguese](https://blog.lpsm.cloud/) · [Verified credentials](https://www.credly.com/users/lucca-matos)
+[Engineering notes in Portuguese](https://lpsm.dev/) · [Verified credentials](https://www.credly.com/users/lucca-matos)
 
 ## `$ whoami`
 
@@ -114,8 +114,8 @@ My registry-pruning tool [drprune](https://github.com/lpsm-dev/drprune) needed t
 <p align="center">
   <a href="https://www.credly.com/badges/f8eb8971-ae9c-407f-9d78-19913e80c672/public_url"><img alt="PCA: Prometheus Certified Associate" src="https://images.credly.com/size/150x150/images/c34436dc-1cfd-4125-a862-35f9c86ca17f/image.png" width="110"></a>
   <a href="https://www.credly.com/badges/4a69cc85-24c0-49d5-a580-f31c23aaec1b/public_url"><img alt="CAPA: Certified Argo Project Associate" src="https://images.credly.com/size/150x150/images/12624f9e-6b4a-43f0-b7a2-afb2c6cf8059/image.png" width="110"></a>
-  <a href="https://www.credly.com/badges/a6d780cc-5462-49df-9641-cd9f3be86a6b/public_url"><img alt="HashiCorp Certified: Terraform Associate (004)" src="https://images.credly.com/size/150x150/images/0e717fa5-93a1-4203-964c-051b4734b7eb/blob" width="110"></a>
-  <a href="https://www.credly.com/badges/1efaf3e3-2681-435e-ab88-49d1f00e8ff7/public_url"><img alt="HashiCorp Certified: Terraform Associate (002)" src="https://images.credly.com/size/150x150/images/cd038261-9d1c-4792-bc62-3a3b5bda175c/blob" width="110"></a>
+  <a href="https://www.credly.com/badges/a6d780cc-5462-49df-9641-cd9f3be86a6b/public_url"><img alt="HashiCorp Certified: Terraform Associate (004)" src="https://images.credly.com/size/150x150/images/72960b6b-e9b7-4055-a89a-947b9fbf958f/blob" width="110"></a>
+  <a href="https://www.credly.com/badges/1efaf3e3-2681-435e-ab88-49d1f00e8ff7/public_url"><img alt="HashiCorp Certified: Terraform Associate (002)" src="https://images.credly.com/size/150x150/images/d98ebbc2-1e29-408e-b6c2-07d3116cd10f/blob" width="110"></a>
   <a href="https://www.credly.com/badges/add020e5-85ae-48c6-9eb5-9b47f0752c0c/public_url"><img alt="GitHub Foundations" src="https://images.credly.com/size/150x150/images/024d0122-724d-4c5a-bd83-cfe3c4b7a073/image.png" width="110"></a>
 </p>
 <!-- gen:certifications:end -->

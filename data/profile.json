@@ -26,7 +26,7 @@
       "Travel"
     ],
     "contact": [
-      "Blog:   https://blog.lpsm.cloud",
+      "Blog:   https://lpsm.dev",
       "GitHub: https://github.com/lpsm-dev"
     ]
   },
@@ -57,7 +57,7 @@
       "Viagens"
     ],
     "contato": [
-      "Blog:   https://blog.lpsm.cloud",
+      "Blog:   https://lpsm.dev",
       "GitHub: https://github.com/lpsm-dev"
     ]
   },
@@ -316,12 +316,12 @@
       {
         "name": "HashiCorp Certified: Terraform Associate (004)",
         "badge": "https://www.credly.com/badges/a6d780cc-5462-49df-9641-cd9f3be86a6b/public_url",
-        "image": "https://images.credly.com/size/150x150/images/0e717fa5-93a1-4203-964c-051b4734b7eb/blob"
+        "image": "https://images.credly.com/size/150x150/images/72960b6b-e9b7-4055-a89a-947b9fbf958f/blob"
       },
       {
         "name": "HashiCorp Certified: Terraform Associate (002)",
         "badge": "https://www.credly.com/badges/1efaf3e3-2681-435e-ab88-49d1f00e8ff7/public_url",
-        "image": "https://images.credly.com/size/150x150/images/cd038261-9d1c-4792-bc62-3a3b5bda175c/blob"
+        "image": "https://images.credly.com/size/150x150/images/d98ebbc2-1e29-408e-b6c2-07d3116cd10f/blob"
       },
       {
         "name": "GitHub Foundations",

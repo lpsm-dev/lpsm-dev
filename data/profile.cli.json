@@ -1,14 +1,14 @@
 {
   "en": {
     "whoami": [
-      "Lucca Matos - Cloud Operations Lead based in Brazil.",
-      "I lead cloud operations and build AI platforms for engineering teams.",
-      "I design how agents gather evidence and where people make the final call."
+      "I'm Lucca Matos, a Cloud Operations Lead based in Brazil.",
+      "I build platforms that let engineers investigate cloud incidents and costs with AI agents.",
+      "One rule shapes my designs. An agent that can explain a bill doesn't need permission to change infrastructure."
     ],
     "now": [
-      "Building AI agents that investigate cloud costs and operational issues.",
-      "Sharing permissions, rules and tests across coding assistants.",
-      "Turning recurring operational tasks into tools other teams can use."
+      "Cloud operations. I separate each customer's context and route findings to the team that owns the service.",
+      "Developer tools. I test whether coding assistants actually use the permissions and instructions we expect.",
+      "Product engineering. In a training app, code calculates workload, AI explains it and a person approves the plan."
     ],
     "languages": [
       "Go",
@@ -30,10 +30,10 @@
       "Tools:         Git"
     ],
     "projects": [
-      "docker-crypto-miner - github.com/lpsm-dev/docker-crypto-miner",
-      "loli                - github.com/lpsm-dev/loli",
       "azure-pipelines     - github.com/lpsm-dev/azure-pipelines",
       "gitlabrc            - github.com/lpsm-dev/gitlabrc",
+      "docker-crypto-miner - github.com/lpsm-dev/docker-crypto-miner",
+      "loli                - github.com/lpsm-dev/loli",
       "more                - github.com/lpsm-dev?tab=repositories"
     ],
     "certifications": [
@@ -69,14 +69,14 @@
   },
   "pt": {
     "whoami": [
-      "Lucca Matos - Cloud Operations Lead em Brasília.",
-      "Lidero operações em nuvem e construo plataformas de IA para equipes de engenharia.",
-      "Defino como os agentes reúnem evidências e quando a decisão cabe a uma pessoa."
+      "Sou Lucca Matos e lidero operações em nuvem em Brasília.",
+      "Construo plataformas para equipes investigarem incidentes e custos com agentes de IA.",
+      "Um agente que explica uma fatura pode fazer esse trabalho só com acesso de leitura."
     ],
     "agora": [
-      "Desenvolvo agentes para investigar custos e problemas em nuvem.",
-      "Padronizo permissões, regras e testes entre assistentes de programação.",
-      "Transformo tarefas recorrentes em ferramentas que outras equipes conseguem usar."
+      "Operações em nuvem. Separo o contexto de cada cliente e encaminho as evidências para quem opera o serviço.",
+      "Ferramentas de desenvolvimento. Testo se os assistentes de código usam as permissões e instruções previstas.",
+      "Engenharia de produto. Em um app de treinos, o código calcula a carga, a IA explica e uma pessoa aprova o plano."
     ],
     "linguagens": [
       "Go",
@@ -98,10 +98,10 @@
       "Tools:         Git"
     ],
     "projetos": [
-      "docker-crypto-miner - github.com/lpsm-dev/docker-crypto-miner",
-      "loli                - github.com/lpsm-dev/loli",
       "azure-pipelines     - github.com/lpsm-dev/azure-pipelines",
       "gitlabrc            - github.com/lpsm-dev/gitlabrc",
+      "docker-crypto-miner - github.com/lpsm-dev/docker-crypto-miner",
+      "loli                - github.com/lpsm-dev/loli",
       "mais                - github.com/lpsm-dev?tab=repositories"
     ],
     "certificações": [

@@ -1,96 +1,45 @@
-# lpsm-dev
+# Lucca Matos
 
 <samp>Cloud Operations Lead · Platform Engineering · Applied AI</samp>
 
-[![followers](https://img.shields.io/github/followers/lpsm-dev?style=flat-square&labelColor=black&color=white&label=follow)](https://github.com/lpsm-dev)
-[![stars](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github-star-counter.workers.dev%2Fuser%2Flpsm-dev&query=%24.stars&style=flat-square&labelColor=black&color=white&label=stars)](https://github.com/lpsm-dev?tab=repositories&sort=stargazers)
-
-```console
-$ npx lpsm-dev   # interactive resume card in your terminal
-```
-
-[ask a question](https://github.com/lpsm-dev/lpsm-dev/issues/new) · [browse answered questions](https://github.com/lpsm-dev/lpsm-dev/issues?q=is%3Aissue+is%3Aclosed)
-
-## `$ cat about.txt`
-
 <!-- gen:bio:start -->
-Lucca Matos - Cloud Operations Lead based in Brazil. I lead cloud operations and build AI platforms for engineering teams. I design how agents gather evidence and where people make the final call.
+I'm Lucca Matos, a Cloud Operations Lead based in Brazil. I build platforms that let engineers investigate cloud incidents and costs with AI agents. One rule shapes my designs. An agent that can explain a bill doesn't need permission to change infrastructure.
 <!-- gen:bio:end -->
 
-[Engineering notes in Portuguese](https://lpsm.dev/) · [Verified credentials](https://www.credly.com/users/lucca-matos)
+[Read my engineering notes in Portuguese](https://lpsm.dev/) · [Ask a question](https://github.com/lpsm-dev/lpsm-dev/issues/new) · [Verify my credentials](https://www.credly.com/users/lucca-matos)
 
-## `$ whoami`
+## An engineering decision
+
+Suppose a cloud bill rises 40% while the cost per order falls 30%. Would you let an agent scale the service down? I walk through which numbers to check, what the agent can infer and who should approve a change.
+
+[Where the agent stops and a person decides ↗](https://lpsm.dev/blogs/onde-o-agente-para/)
+
+## What I build
 
 <!-- gen:focus:start -->
-- Building AI agents that investigate cloud costs and operational issues.
-- Sharing permissions, rules and tests across coding assistants.
-- Turning recurring operational tasks into tools other teams can use.
+- Cloud operations. I separate each customer's context and route findings to the team that owns the service.
+- Developer tools. I test whether coding assistants actually use the permissions and instructions we expect.
+- Product engineering. In a training app, code calculates workload, AI explains it and a person approves the plan.
 <!-- gen:focus:end -->
 
-## `$ interests`
-
-<!-- gen:interests:start -->
-<samp>Adventure sports · Anime · Camping · Music · Craft beer · Travel</samp>
-<!-- gen:interests:end -->
-
-## `$ stack`
-
-<!-- gen:stack:start -->
-<p>
-  <img alt="Linux" src="https://img.shields.io/badge/-Linux-black?style=for-the-badge&logo=linux&logoColor=white">
-  <img alt="Windows" src="https://img.shields.io/badge/-Windows-black?&style=for-the-badge&logo=windows&logoColor=white">
-  <img alt="Git" src="https://img.shields.io/badge/-Git-black?style=for-the-badge&logo=git&logoColor=white">
-  <img alt="ShellScript" src="https://img.shields.io/badge/-ShellScript-black?style=for-the-badge&logo=gnu%20bash&logoColor=white">
-  <img alt="Powershell" src="https://img.shields.io/badge/-PowerShell-black?&style=for-the-badge&logo=powershell&logoColor=white">
-  <img alt="Python" src="https://img.shields.io/badge/Python-black?style=for-the-badge&logo=python&logoColor=white">
-  <img alt="C" src="https://img.shields.io/badge/C-black?style=for-the-badge&logo=c&logoColor=white">
-  <img alt="C++" src="https://img.shields.io/badge/C%2B%2B-black?style=for-the-badge&logo=c%2B%2B&logoColor=white">
-  <img alt="Ruby" src="https://img.shields.io/badge/Ruby-black?style=for-the-badge&logo=ruby&logoColor=white">
-  <img alt="Go" src="https://img.shields.io/badge/Go-black?style=for-the-badge&logo=go&logoColor=white">
-  <img alt="JS" src="https://img.shields.io/badge/JS-black?style=for-the-badge&logo=javascript&logoColor=white">
-  <img alt="Rust" src="https://img.shields.io/badge/Rust-black?style=for-the-badge&logo=rust&logoColor=white">
-  <img alt="Kubernetes" src="https://img.shields.io/badge/Kubernetes-black?style=for-the-badge&logo=kubernetes&logoColor=white">
-  <img alt="Docker" src="https://img.shields.io/badge/Docker-black?style=for-the-badge&logo=docker&logoColor=white">
-  <img alt="Helm" src="https://img.shields.io/badge/Helm-black?style=for-the-badge&logo=helm&logoColor=white">
-  <img alt="AWS" src="https://img.shields.io/badge/AWS-black?style=for-the-badge">
-  <img alt="GCP" src="https://img.shields.io/badge/GCP-black?style=for-the-badge&logo=googlecloud&logoColor=white">
-  <img alt="Terraform" src="https://img.shields.io/badge/Terraform-black?style=for-the-badge&logo=terraform&logoColor=white">
-  <img alt="Ansible" src="https://img.shields.io/badge/Ansible-black?style=for-the-badge&logo=ansible&logoColor=white">
-  <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-black?style=for-the-badge&logo=githubactions&logoColor=white">
-  <img alt="GitLab CI" src="https://img.shields.io/badge/GitLab%20CI-black?style=for-the-badge&logo=gitlab&logoColor=white">
-  <img alt="Azure DevOps" src="https://img.shields.io/badge/Azure%20DevOps-black?style=for-the-badge">
-  <img alt="Argo" src="https://img.shields.io/badge/Argo-black?style=for-the-badge&logo=argo&logoColor=white">
-  <img alt="Prometheus" src="https://img.shields.io/badge/Prometheus-black?style=for-the-badge&logo=prometheus&logoColor=white">
-  <img alt="Grafana" src="https://img.shields.io/badge/Grafana-black?style=for-the-badge&logo=grafana&logoColor=white">
-  <img alt="Datadog" src="https://img.shields.io/badge/Datadog-black?style=for-the-badge&logo=datadog&logoColor=white">
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-black?style=for-the-badge&logo=typescript&logoColor=white">
-  <img alt="React" src="https://img.shields.io/badge/React-black?style=for-the-badge&logo=react&logoColor=white">
-  <img alt="Claude" src="https://img.shields.io/badge/Claude-black?style=for-the-badge&logo=anthropic&logoColor=white">
-  <img alt="MCP" src="https://img.shields.io/badge/MCP-black?style=for-the-badge&logo=modelcontextprotocol&logoColor=white">
-  <img alt="Amazon Bedrock" src="https://img.shields.io/badge/Amazon%20Bedrock-black?style=for-the-badge">
-</p>
-<!-- gen:stack:end -->
-
-## `$ pinned`
-
-<!-- gen:pinned:start -->
-| repo | description | stars |
-| --- | --- | --- |
-| [docker-crypto-miner](https://github.com/lpsm-dev/docker-crypto-miner) | mining setups are a dependency mess - this image makes it one `docker run` | ![stars](https://img.shields.io/github/stars/lpsm-dev/docker-crypto-miner?style=flat-square&labelColor=black&color=white&label=%E2%98%85) |
-| [loli](https://github.com/lpsm-dev/loli) | you have the screenshot but not the anime name - this CLI finds it | ![stars](https://img.shields.io/github/stars/lpsm-dev/loli?style=flat-square&labelColor=black&color=white&label=%E2%98%85) |
-| [azure-pipelines](https://github.com/lpsm-dev/azure-pipelines) | reusable build, scan and deploy steps so every project doesn't reinvent them | ![stars](https://img.shields.io/github/stars/lpsm-dev/azure-pipelines?style=flat-square&labelColor=black&color=white&label=%E2%98%85) |
-| [gitlabrc](https://github.com/lpsm-dev/gitlabrc) | cloning an entire GitLab group by hand doesn't scale - one command does it | ![stars](https://img.shields.io/github/stars/lpsm-dev/gitlabrc?style=flat-square&labelColor=black&color=white&label=%E2%98%85) |
-
-[all repositories →](https://github.com/lpsm-dev?tab=repositories)
-<!-- gen:pinned:end -->
-
-## `$ contributions`
+## Open source
 
 My registry-pruning tool [drprune](https://github.com/lpsm-dev/drprune) needed to list **all** versions of a container image - the GitHub SDK only fetched the first page. So I fixed it upstream:
 
 - [google/go-github#2250](https://github.com/google/go-github/pull/2250) - add pagination options to list all package versions (merged)
 
-## `$ certifications`
+<!-- gen:pinned:start -->
+| repo | description | stars |
+| --- | --- | --- |
+| [azure-pipelines](https://github.com/lpsm-dev/azure-pipelines) | reusable build, scan and deploy steps so every project doesn't reinvent them | ![stars](https://img.shields.io/github/stars/lpsm-dev/azure-pipelines?style=flat-square&labelColor=black&color=white&label=%E2%98%85) |
+| [gitlabrc](https://github.com/lpsm-dev/gitlabrc) | cloning an entire GitLab group by hand doesn't scale - one command does it | ![stars](https://img.shields.io/github/stars/lpsm-dev/gitlabrc?style=flat-square&labelColor=black&color=white&label=%E2%98%85) |
+| [docker-crypto-miner](https://github.com/lpsm-dev/docker-crypto-miner) | mining setups are a dependency mess - this image makes it one `docker run` | ![stars](https://img.shields.io/github/stars/lpsm-dev/docker-crypto-miner?style=flat-square&labelColor=black&color=white&label=%E2%98%85) |
+| [loli](https://github.com/lpsm-dev/loli) | you have the screenshot but not the anime name - this CLI finds it | ![stars](https://img.shields.io/github/stars/lpsm-dev/loli?style=flat-square&labelColor=black&color=white&label=%E2%98%85) |
+
+[all repositories →](https://github.com/lpsm-dev?tab=repositories)
+<!-- gen:pinned:end -->
+
+## Credentials
 
 <!-- gen:certifications:start -->
 <samp>28 verified badges on [credly](https://www.credly.com/users/lucca-matos)</samp>
@@ -141,9 +90,49 @@ My registry-pruning tool [drprune](https://github.com/lpsm-dev/drprune) needed t
 
 </details>
 
-## `$ stats`
+<details>
+<summary>Tools and languages</summary>
 
-<samp>when I actually push code, bucketed by time of day</samp>
+<!-- gen:stack:start -->
+<p>
+  <img alt="Linux" src="https://img.shields.io/badge/-Linux-black?style=for-the-badge&logo=linux&logoColor=white">
+  <img alt="Windows" src="https://img.shields.io/badge/-Windows-black?&style=for-the-badge&logo=windows&logoColor=white">
+  <img alt="Git" src="https://img.shields.io/badge/-Git-black?style=for-the-badge&logo=git&logoColor=white">
+  <img alt="ShellScript" src="https://img.shields.io/badge/-ShellScript-black?style=for-the-badge&logo=gnu%20bash&logoColor=white">
+  <img alt="Powershell" src="https://img.shields.io/badge/-PowerShell-black?&style=for-the-badge&logo=powershell&logoColor=white">
+  <img alt="Python" src="https://img.shields.io/badge/Python-black?style=for-the-badge&logo=python&logoColor=white">
+  <img alt="C" src="https://img.shields.io/badge/C-black?style=for-the-badge&logo=c&logoColor=white">
+  <img alt="C++" src="https://img.shields.io/badge/C%2B%2B-black?style=for-the-badge&logo=c%2B%2B&logoColor=white">
+  <img alt="Ruby" src="https://img.shields.io/badge/Ruby-black?style=for-the-badge&logo=ruby&logoColor=white">
+  <img alt="Go" src="https://img.shields.io/badge/Go-black?style=for-the-badge&logo=go&logoColor=white">
+  <img alt="JS" src="https://img.shields.io/badge/JS-black?style=for-the-badge&logo=javascript&logoColor=white">
+  <img alt="Rust" src="https://img.shields.io/badge/Rust-black?style=for-the-badge&logo=rust&logoColor=white">
+  <img alt="Kubernetes" src="https://img.shields.io/badge/Kubernetes-black?style=for-the-badge&logo=kubernetes&logoColor=white">
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-black?style=for-the-badge&logo=docker&logoColor=white">
+  <img alt="Helm" src="https://img.shields.io/badge/Helm-black?style=for-the-badge&logo=helm&logoColor=white">
+  <img alt="AWS" src="https://img.shields.io/badge/AWS-black?style=for-the-badge">
+  <img alt="GCP" src="https://img.shields.io/badge/GCP-black?style=for-the-badge&logo=googlecloud&logoColor=white">
+  <img alt="Terraform" src="https://img.shields.io/badge/Terraform-black?style=for-the-badge&logo=terraform&logoColor=white">
+  <img alt="Ansible" src="https://img.shields.io/badge/Ansible-black?style=for-the-badge&logo=ansible&logoColor=white">
+  <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-black?style=for-the-badge&logo=githubactions&logoColor=white">
+  <img alt="GitLab CI" src="https://img.shields.io/badge/GitLab%20CI-black?style=for-the-badge&logo=gitlab&logoColor=white">
+  <img alt="Azure DevOps" src="https://img.shields.io/badge/Azure%20DevOps-black?style=for-the-badge">
+  <img alt="Argo" src="https://img.shields.io/badge/Argo-black?style=for-the-badge&logo=argo&logoColor=white">
+  <img alt="Prometheus" src="https://img.shields.io/badge/Prometheus-black?style=for-the-badge&logo=prometheus&logoColor=white">
+  <img alt="Grafana" src="https://img.shields.io/badge/Grafana-black?style=for-the-badge&logo=grafana&logoColor=white">
+  <img alt="Datadog" src="https://img.shields.io/badge/Datadog-black?style=for-the-badge&logo=datadog&logoColor=white">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-black?style=for-the-badge&logo=typescript&logoColor=white">
+  <img alt="React" src="https://img.shields.io/badge/React-black?style=for-the-badge&logo=react&logoColor=white">
+  <img alt="Claude" src="https://img.shields.io/badge/Claude-black?style=for-the-badge&logo=anthropic&logoColor=white">
+  <img alt="MCP" src="https://img.shields.io/badge/MCP-black?style=for-the-badge&logo=modelcontextprotocol&logoColor=white">
+  <img alt="Amazon Bedrock" src="https://img.shields.io/badge/Amazon%20Bedrock-black?style=for-the-badge">
+</p>
+<!-- gen:stack:end -->
+
+</details>
+
+<details>
+<summary>GitHub activity</summary>
 
 <!-- gen:commits:start -->
 ```text
@@ -156,15 +145,14 @@ night      0h-6h    428 commits  ████░░░░░░░░░░░�
 <samp>2214 commits · America/Sao_Paulo · updated 2026-11-06</samp>
 <!-- gen:commits:end -->
 
-<details>
-<summary>github metrics</summary>
-<p>
-  <img src="./metrics/github-metrics.svg" alt="GitHub metrics" width="450">
-</p>
+<img src="./metrics/github-metrics.svg" alt="GitHub metrics" width="450">
+
 </details>
 
-<img src="https://streak-stats.demolab.com/?user=lpsm-dev&theme=nord&hide_border=true" alt="GitHub streak" width="450">
+## Outside work
 
----
+<!-- gen:interests:start -->
+<samp>Adventure sports · Anime · Camping · Music · Craft beer · Travel</samp>
+<!-- gen:interests:end -->
 
-<samp>$ echo "want to collaborate? open an issue - I answer all of them"</samp>
+My terminal résumé is available via `npx lpsm-dev`.

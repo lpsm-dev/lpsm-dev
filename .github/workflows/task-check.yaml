@@ -1,0 +1,88 @@
+---
+name: Task Check
+
+on:
+  workflow_call:
+    inputs:
+      profile:
+        description: "Tools for this project (base, node, go, python, helm or terraform)"
+        type: string
+        default: base
+        required: false
+
+permissions: {}
+
+jobs:
+  check:
+    name: task check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+    - name: Check out the caller
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      with:
+        persist-credentials: false
+        fetch-depth: 0
+    - name: Install verified Linux tools
+      shell: bash
+      env:
+        PROFILE: ${{ inputs.profile }}
+      run: |
+        set -euo pipefail
+        case "$PROFILE" in
+          base|node|go|python|helm|terraform) ;;
+          *) echo "Unknown tool profile" >&2; exit 1 ;;
+        esac
+        tools=$(mktemp -d "$RUNNER_TEMP/check.XXXXXX")
+        cd "$tools"
+        install_tool() {
+          local url=$1 sha=$2 member=$3
+          curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 "$url" -o release.tar.gz
+          echo "$sha  release.tar.gz" | sha256sum --check -
+          tar -xOzf release.tar.gz "$member" > "${member##*/}"
+          chmod 755 "${member##*/}"
+        }
+        install_tool https://github.com/go-task/task/releases/download/v3.55.0/task_linux_amd64.tar.gz \
+          82ed42072d958476ee5da1619366bcc6bff06cc567eb1403e83be3b03a21dd03 task
+        install_tool https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
+          551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb gitleaks
+        install_tool https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz \
+          8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8 actionlint
+        if [[ "$PROFILE" == terraform ]]; then
+          install_tool https://github.com/opentofu/opentofu/releases/download/v1.10.7/tofu_1.10.7_linux_amd64.tar.gz \
+            765a7374aeafcad15fe8da5359de76ce11ba0fd3cb6c2dc85d3b390e6362cae5 tofu
+        elif [[ "$PROFILE" == helm ]]; then
+          install_tool https://get.helm.sh/helm-v3.19.2-linux-amd64.tar.gz \
+            2114c9dea2844dce6d0ee2d792a9aae846be8cf53d5b19dc2988b5a0e8fec26e linux-amd64/helm
+        fi
+        echo "$tools" >> "$GITHUB_PATH"
+    - name: Set up Go
+      if: inputs.profile == 'go'
+      uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5  # v7.1.0
+      with:
+        go-version-file: go.mod
+        cache: false
+    - name: Set up Node.js
+      if: inputs.profile == 'node'
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+      with:
+        node-version: '22'
+        package-manager-cache: false
+    - name: Prepare Python dependencies
+      if: inputs.profile == 'python'
+      shell: bash
+      run: |
+        set -euo pipefail
+        python3 -m venv "$RUNNER_TEMP/check-venv"
+        "$RUNNER_TEMP/check-venv/bin/python" -m pip install --only-binary=:all: -r requirements.txt
+        echo "$RUNNER_TEMP/check-venv/bin" >> "$GITHUB_PATH"
+    - name: Check pull request commits for secrets
+      if: github.event_name == 'pull_request'
+      env:
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      run: gitleaks git --redact --no-banner --log-opts="$BASE_SHA..$HEAD_SHA" .
+    - name: Run repository checks
+      run: task check

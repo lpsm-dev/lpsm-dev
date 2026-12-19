@@ -9,61 +9,58 @@ vars:
   CLEAR: tput reset
   PATH_ERROR: is not installed or correctly configured in PATH.
 
-includes:
-  precommit: .github/taskfiles/pre-commit.yaml
-
 tasks:
   default:
     silent: true
     aliases: [commands]
     cmds:
-      - task --list
+    - task --list
 
   clear:
     cmds:
-      - sleep 0.1 && {{.CLEAR}}
+    - sleep 0.1 && {{.CLEAR}}
 
   gitleaks:
     desc: Use the gitleaks tool to find secrets in the Git repository
     preconditions:
-      - sh: which gitleaks
-        msg: gitleaks {{.PATH_ERROR}}
+    - sh: which gitleaks
+      msg: gitleaks {{.PATH_ERROR}}
     cmds:
-      - gitleaks git --redact --no-banner .
+    - gitleaks git --redact --no-banner .
 
   yamllint:
     desc: Run the yamllint linter on all YAML files
     preconditions:
-      - sh: which yamllint
-        msg: yamllint {{.PATH_ERROR}}
+    - sh: which yamllint
+      msg: yamllint {{.PATH_ERROR}}
     cmds:
-      - yamllint --config-file={{.ROOT_DIR}}/.github/config/.yamllint.yaml .
+    - yamllint --config-file={{.ROOT_DIR}}/.github/config/.yamllint.yaml .
 
   hooks:
     desc: Install Lefthook in this checkout
     cmds:
-      - lefthook install
+    - lefthook install
 
   staged:
     desc: Check staged whitespace and scan staged changes for secrets
     cmds:
-      - git diff --cached --check
-      - gitleaks git --pre-commit --staged --redact --no-banner .
+    - git diff --cached --check
+    - gitleaks git --pre-commit --staged --redact --no-banner .
 
   test:
     desc: Run project checks
     cmds:
-      - node scripts/render.mjs --check
-      - node --test examples/cloud-cost/review.test.mjs
+    - node scripts/render.mjs --check
+    - node --test examples/cloud-cost/review.test.mjs
 
   check:
     desc: Verify the working tree and run project checks
     cmds:
-      - git diff --check
-      - task: staged
-      - task: test
+    - git diff --check
+    - task: staged
+    - task: test
 
   render:
     desc: Refresh the profile README and CLI data
     cmds:
-      - node scripts/render.mjs
+    - node scripts/render.mjs

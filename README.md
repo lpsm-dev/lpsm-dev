@@ -152,3 +152,14 @@ night      0h-6h    428 commits  ████░░░░░░░░░░░�
 <!-- gen:interests:end -->
 
 My terminal résumé is available via `npx lpsm-dev`.
+
+## Local development
+
+Install Node.js 22+, [Task](https://taskfile.dev/), [Lefthook](https://lefthook.dev/) and [Gitleaks](https://github.com/gitleaks/gitleaks).
+
+```sh
+task hooks
+task check
+```
+
+Check the generated profile and run all four policy examples. See the [contribution guide](CONTRIBUTING.md) for the review process and security reporting.

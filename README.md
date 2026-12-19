@@ -35,6 +35,8 @@ When I built drprune, I needed to see every version of a container image. The Gi
 [all repositories →](https://github.com/lpsm-dev?tab=repositories)
 <!-- gen:pinned:end -->
 
+[How to reproduce the examples and check profile changes](CONTRIBUTING.md)
+
 ## Credentials
 
 <!-- gen:certifications:start -->

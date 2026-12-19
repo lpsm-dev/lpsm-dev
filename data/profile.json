@@ -2,13 +2,13 @@
   "en": {
     "whoami": [
       "I'm Lucca Matos, a Cloud Operations Lead based in Brazil.",
-      "I build platforms that let engineers investigate cloud incidents and costs with AI agents.",
-      "One rule shapes my designs. An agent that can explain a bill doesn't need permission to change infrastructure."
+      "I build platforms that help engineers investigate incidents and cloud costs with AI agents.",
+      "I share working examples of how we decide what an agent can read, what it can do and when a person takes over."
     ],
     "now": [
-      "Cloud operations. I separate each customer's context and route findings to the team that owns the service.",
-      "Developer tools. I test whether coding assistants actually use the permissions and instructions we expect.",
-      "Product engineering. In a training app, code calculates workload, AI explains it and a person approves the plan."
+      "I build tools that route incident evidence to the team responsible for the service.",
+      "I design how agents access data so each investigation stays within one customer’s context.",
+      "I test whether coding assistants follow the instructions and permissions engineers give them."
     ],
     "languages": [
       "Go",
@@ -34,12 +34,12 @@
     "whoami": [
       "Sou Lucca Matos e lidero operações em nuvem em Brasília.",
       "Construo plataformas para equipes investigarem incidentes e custos com agentes de IA.",
-      "Um agente que explica uma fatura pode fazer esse trabalho só com acesso de leitura."
+      "Uso exemplos práticos para explicar o que um agente pode consultar, quais ações pode executar e quando a decisão cabe a uma pessoa."
     ],
     "agora": [
-      "Operações em nuvem. Separo o contexto de cada cliente e encaminho as evidências para quem opera o serviço.",
-      "Ferramentas de desenvolvimento. Testo se os assistentes de código usam as permissões e instruções previstas.",
-      "Engenharia de produto. Em um app de treinos, o código calcula a carga, a IA explica e uma pessoa aprova o plano."
+      "Crio ferramentas que encaminham as evidências de incidentes à equipe responsável pelo serviço.",
+      "Defino como os agentes acessam dados para que cada investigação fique restrita ao contexto de um cliente.",
+      "Testo se assistentes de código seguem as instruções e respeitam as permissões que recebem."
     ],
     "linguagens": [
       "Go",
@@ -220,24 +220,14 @@
   ],
   "projects": [
     {
-      "name": "azure-pipelines",
-      "url": "https://github.com/lpsm-dev/azure-pipelines",
-      "description": "reusable build, scan and deploy steps so every project doesn't reinvent them"
+      "name": "drprune",
+      "url": "https://github.com/lpsm-dev/drprune",
+      "description": "Which registry versions would a retention rule delete?"
     },
     {
-      "name": "gitlabrc",
-      "url": "https://github.com/lpsm-dev/gitlabrc",
-      "description": "cloning an entire GitLab group by hand doesn't scale - one command does it"
-    },
-    {
-      "name": "docker-crypto-miner",
-      "url": "https://github.com/lpsm-dev/docker-crypto-miner",
-      "description": "mining setups are a dependency mess - this image makes it one `docker run`"
-    },
-    {
-      "name": "loli",
-      "url": "https://github.com/lpsm-dev/loli",
-      "description": "you have the screenshot but not the anime name - this CLI finds it"
+      "name": "kubernetes-metacontroller",
+      "url": "https://github.com/lpsm-dev/kubernetes-metacontroller",
+      "description": "How does a controller recover when a Pod disappears?"
     }
   ],
   "certifications": {

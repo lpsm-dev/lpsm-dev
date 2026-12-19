@@ -19,14 +19,11 @@ const renderInterests = () => `<samp>${data.en.interests.join(' · ')}</samp>`;
 const renderStack = () =>
   ['<p>', ...data.stack.map((t) => `  <img alt="${t.name}" src="${t.badge}">`), '</p>'].join('\n');
 
-const starBadge = (name) =>
-  `![stars](https://img.shields.io/github/stars/lpsm-dev/${name}?style=flat-square&labelColor=black&color=white&label=%E2%98%85)`;
-
 const renderPinned = () =>
   [
-    '| repo | description | stars |',
-    '| --- | --- | --- |',
-    ...data.projects.map((p) => `| [${p.name}](${p.url}) | ${p.description} | ${starBadge(p.name)} |`),
+    '| Project | Engineering question |',
+    '| --- | --- |',
+    ...data.projects.map((p) => `| [${p.name}](${p.url}) | ${p.description} |`),
     '',
     '[all repositories →](https://github.com/lpsm-dev?tab=repositories)',
   ].join('\n');

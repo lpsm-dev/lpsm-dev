@@ -1,40 +1,36 @@
 # Lucca Matos
 
-<samp>Cloud Operations Lead · Platform Engineering · Applied AI</samp>
+<samp>Cloud Operations Lead · Platform Engineering · AI Engineering</samp>
 
 <!-- gen:bio:start -->
-I'm Lucca Matos, a Cloud Operations Lead based in Brazil. I build platforms that let engineers investigate cloud incidents and costs with AI agents. One rule shapes my designs. An agent that can explain a bill doesn't need permission to change infrastructure.
+I'm Lucca Matos, a Cloud Operations Lead based in Brazil. I build platforms that help engineers investigate incidents and cloud costs with AI agents. I share working examples of how we decide what an agent can read, what it can do and when a person takes over.
 <!-- gen:bio:end -->
 
-[Read my engineering notes in Portuguese](https://lpsm.dev/) · [Ask a question](https://github.com/lpsm-dev/lpsm-dev/issues/new) · [Verify my credentials](https://www.credly.com/users/lucca-matos)
+[Engineering notes in Portuguese](https://lpsm.dev/) · [Ask a question](https://github.com/lpsm-dev/lpsm-dev/issues/new) · [Credentials](https://www.credly.com/users/lucca-matos)
 
-## An engineering decision
+## Should an AI agent scale down checkout?
 
-Suppose a cloud bill rises 40% while the cost per order falls 30%. Would you let an agent scale the service down? I walk through which numbers to check, what the agent can infer and who should approve a change.
+The cloud bill rose 40%. Orders doubled. Each order now costs 30% less. Can checkout handle peak traffic with fewer replicas? The bill alone cannot tell us.
 
-[Where the agent stops and a person decides ↗](https://lpsm.dev/blogs/onde-o-agente-para/)
+[Run the four offline tests](https://github.com/lpsm-dev/lpsm-dev/tree/main/examples/cloud-cost) to see how a platform can let an agent compare costs while leaving capacity changes to the service owner. [Leia o artigo em português](https://lpsm.dev/blogs/onde-o-agente-para/).
 
 ## What I build
 
 <!-- gen:focus:start -->
-- Cloud operations. I separate each customer's context and route findings to the team that owns the service.
-- Developer tools. I test whether coding assistants actually use the permissions and instructions we expect.
-- Product engineering. In a training app, code calculates workload, AI explains it and a person approves the plan.
+- I build tools that route incident evidence to the team responsible for the service.
+- I design how agents access data so each investigation stays within one customer’s context.
+- I test whether coding assistants follow the instructions and permissions engineers give them.
 <!-- gen:focus:end -->
 
-## Open source
+## Platform tools
 
-My registry-pruning tool [drprune](https://github.com/lpsm-dev/drprune) needed to list **all** versions of a container image - the GitHub SDK only fetched the first page. So I fixed it upstream:
-
-- [google/go-github#2250](https://github.com/google/go-github/pull/2250) - add pagination options to list all package versions (merged)
+When I built drprune, I needed to see every version of a container image. The GitHub SDK exposed only the first page. I [contributed pagination support to google/go-github](https://github.com/google/go-github/pull/2250) so other tools could retrieve the full inventory too.
 
 <!-- gen:pinned:start -->
-| repo | description | stars |
-| --- | --- | --- |
-| [azure-pipelines](https://github.com/lpsm-dev/azure-pipelines) | reusable build, scan and deploy steps so every project doesn't reinvent them | ![stars](https://img.shields.io/github/stars/lpsm-dev/azure-pipelines?style=flat-square&labelColor=black&color=white&label=%E2%98%85) |
-| [gitlabrc](https://github.com/lpsm-dev/gitlabrc) | cloning an entire GitLab group by hand doesn't scale - one command does it | ![stars](https://img.shields.io/github/stars/lpsm-dev/gitlabrc?style=flat-square&labelColor=black&color=white&label=%E2%98%85) |
-| [docker-crypto-miner](https://github.com/lpsm-dev/docker-crypto-miner) | mining setups are a dependency mess - this image makes it one `docker run` | ![stars](https://img.shields.io/github/stars/lpsm-dev/docker-crypto-miner?style=flat-square&labelColor=black&color=white&label=%E2%98%85) |
-| [loli](https://github.com/lpsm-dev/loli) | you have the screenshot but not the anime name - this CLI finds it | ![stars](https://img.shields.io/github/stars/lpsm-dev/loli?style=flat-square&labelColor=black&color=white&label=%E2%98%85) |
+| Project | Engineering question |
+| --- | --- |
+| [drprune](https://github.com/lpsm-dev/drprune) | Which registry versions would a retention rule delete? |
+| [kubernetes-metacontroller](https://github.com/lpsm-dev/kubernetes-metacontroller) | How does a controller recover when a Pod disappears? |
 
 [all repositories →](https://github.com/lpsm-dev?tab=repositories)
 <!-- gen:pinned:end -->

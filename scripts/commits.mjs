@@ -17,7 +17,7 @@ const BUCKETS = [
 ];
 
 if (!token) {
-  console.error('GH_TOKEN is required: a token with the `repo` scope.');
+  console.error('GH_TOKEN is required.');
   process.exit(1);
 }
 
@@ -34,9 +34,9 @@ async function graphql(query) {
 }
 
 // ---------- queries ----------
-const viewerQuery = `
+const profileQuery = `
   query {
-    viewer {
+    user(login: "lpsm-dev") {
       login
       id
     }
@@ -88,7 +88,7 @@ async function fetchRepos(login) {
 async function fetchDates(id, {owner, name}) {
   for (const branch of BRANCHES) {
     const data = await graphql(commitDatesQuery(id, owner, name, branch)).catch((error) => {
-      console.error(`skipping ${owner}/${name}@${branch}: ${error.message}`);
+      console.error('Could not read repository history');
       return null;
     });
     const nodes = data?.repository?.ref?.target?.history?.nodes ?? [];
@@ -112,11 +112,12 @@ function bucketize(dates) {
   return BUCKETS.map(({key, range}) => ({key, range, commits: counts.get(key)}));
 }
 
-const {login, id} = (await graphql(viewerQuery)).viewer;
+const {login, id} = (await graphql(profileQuery)).user;
 const repos = await fetchRepos(login);
 console.log(`collecting commit timestamps from ${repos.length} repositories as ${login}`);
 
 const dates = (await Promise.all(repos.map((repo) => fetchDates(id, repo)))).flat();
+if (!dates.length) throw new Error('No public commit timestamps returned');
 const buckets = bucketize(dates);
 const commits = {
   timezone,

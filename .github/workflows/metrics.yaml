@@ -4,9 +4,15 @@ name: Metrics
 on:
   schedule: [{cron: "0 6 * * *"}]
   workflow_dispatch:
-  push: {branches: ["main"]}
+  push:
+    branches: [main]
+    paths-ignore: [metrics/github-metrics.svg, README.md, data/commits.json]
 
 permissions: {}
+
+concurrency:
+  group: generated-metrics
+  cancel-in-progress: false
 
 jobs:
   github-metrics:
@@ -14,13 +20,18 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
+      pull-requests: read
     steps:
+    - name: Check out profile
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      with:
+        persist-credentials: false
     - name: Recent activity
       uses: lowlighter/metrics@65836723097537a54cd8eb90f61839426b4266b6  # v3.34
       with:
         filename: metrics/github-metrics.svg
         token: ${{ github.token }}
-        output_action: ${{ github.ref == 'refs/heads/main' && 'commit' || 'none' }}
+        output_action: none
         user: lpsm-dev
         template: terminal
         base: header, activity, repositories, metadata
@@ -41,8 +52,7 @@ jobs:
         plugin_repositories_order: starred
         plugin_repositories_affiliations: owner
         plugin_traffic: "no"
-    - name: Verify branch preview
-      if: github.ref != 'refs/heads/main'
+    - name: Verify the generated SVG
       run: |
         python3 - <<'PYTHON'
         from pathlib import Path
@@ -59,3 +69,10 @@ jobs:
         if not all(key in text for key in ("lpsm-dev", "repositories", "commits")):
             raise SystemExit("Metrics is missing public profile data")
         PYTHON
+        mkdir -p metrics
+        cp /metrics_renders/metrics/github-metrics.svg metrics/github-metrics.svg
+    - name: Queue generated files for review
+      if: github.ref == 'refs/heads/main'
+      uses: ./.github/actions/propose-generated
+      with:
+        kind: metrics

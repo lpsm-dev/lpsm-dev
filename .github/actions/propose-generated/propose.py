@@ -25,13 +25,15 @@ def api(path):
     return json.loads(command("gh", "api", path))
 
 
-def pending(repo, kind):
+def pending(repo, kind, run):
     prefix = "heads/automation/" + kind + "-"
     refs = api(f"repos/{repo}/git/matching-refs/{prefix}")
     runs = [int(m[1]) for item in refs
             if (m := re.fullmatch("refs/" + prefix + r"([1-9][0-9]{0,19})", item["ref"]))]
     if not runs:
         return False
+    if int(run) <= max(runs):
+        raise SystemExit("Start a fresh run instead of replaying an old update")
     head = repo.split("/")[0] + ":" + prefix.removeprefix("heads/") + str(max(runs))
     query = urlencode({"state": "all", "head": head, "base": "main"})
     prs = api(f"repos/{repo}/pulls?" + query)
@@ -46,7 +48,7 @@ def propose(kind, preflight, env):
             or env["GITHUB_REF"] != "refs/heads/main" or env["GITHUB_SERVER_URL"] != "https://github.com"
             or git("rev-parse", "HEAD") != sha):
         raise ValueError("Expected an unchanged main checkout and a fixed file set")
-    if pending(repo, kind):
+    if pending(repo, kind, run):
         if kind == "changelog":
             raise SystemExit("Merge the previous changelog PR before publishing another release")
         print("An update of this type already awaits review")

@@ -1,5 +1,4 @@
 import os
-import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -56,6 +55,14 @@ class Publishing(unittest.TestCase):
         p.git("add", "private.txt")
         with self.assertRaises(ValueError):
             p.propose("changelog", False, self.env)
+
+    @patch("propose.api")
+    def test_rejects_retained_or_older_run_numbers(self, api):
+        for previous in (42, 43):
+            api.side_effect = [[{"ref": f"refs/heads/automation/changelog-{previous}"}],
+                               [{"state": "closed", "merged_at": "merged"}]]
+            with self.assertRaises(SystemExit):
+                p.propose("changelog", True, self.env)
 
     def test_workflows(self):
         workflows = Path(__file__).resolve().parents[2] / "workflows"

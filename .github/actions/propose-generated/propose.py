@@ -75,7 +75,7 @@ def propose(kind, preflight, env):
     git("diff", "--cached", "--check")
     git("-c", "user.name=github-actions[bot]", "-c",
         "user.email=41898282+github-actions[bot]@users.noreply.github.com",
-        "commit", "-m", f"docs({kind}): refresh generated content")
+        "commit", "-m", f"chore({kind}): refresh generated content")
     ref = f"refs/heads/automation/{kind}-{run}"
     git("-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential",
         "push", f"https://github.com/{repo}.git", "HEAD:" + ref)

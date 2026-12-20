@@ -8,7 +8,6 @@ import {writeFileSync} from 'node:fs';
 const root = new URL('..', import.meta.url).pathname;
 const token = process.env.GH_TOKEN;
 const timezone = process.env.TIMEZONE || 'America/Sao_Paulo';
-const BRANCHES = ['main', 'master'];
 const BUCKETS = [
   {key: 'morning', range: '6h-12h', from: 6, to: 12},
   {key: 'daytime', range: '12h-18h', from: 12, to: 18},
@@ -21,80 +20,38 @@ if (!token) {
   process.exit(1);
 }
 
-async function graphql(query) {
-  const res = await fetch('https://api.github.com/graphql', {
-    method: 'POST',
-    headers: {authorization: `bearer ${token}`, 'content-type': 'application/json'},
-    body: JSON.stringify({query}),
+// Count recent public commits by the profile owner on each active default branch.
+const owner = 'lpsm-dev';
+
+async function list(path) {
+  const res = await fetch('https://api.github.com/' + path, {
+    headers: {Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json'},
+    redirect: 'error',
+    signal: AbortSignal.timeout(30000),
   });
-  if (!res.ok) throw new Error(`github graphql: ${res.status} ${res.statusText}`);
-  const body = await res.json();
-  if (body.errors) throw new Error(`github graphql: ${body.errors.map((e) => e.message).join('; ')}`);
-  return body.data;
+  if (res.status === 409 && path.includes('/commits?')) return [];
+  if (!res.ok) throw new Error('GitHub public activity request failed: HTTP ' + res.status);
+  const result = await res.json();
+  if (!Array.isArray(result) || result.length > 100) throw new Error('Invalid public activity result');
+  return result;
 }
 
-// ---------- queries ----------
-const profileQuery = `
-  query {
-    user(login: "lpsm-dev") {
-      login
-      id
+async function publicDates() {
+  const repos = await list('users/' + owner + '/repos?type=owner&per_page=100');
+  if (repos.length === 100) throw new Error('Repository list requires pagination');
+  const dates = [];
+  for (const repo of repos) {
+    if (repo.owner?.login !== owner || repo.private !== false || repo.archived || repo.fork ||
+        repo.disabled || repo.name === 'second-brain' || !/^[a-zA-Z0-9_.-]+$/.test(repo.name)) continue;
+    const commits = await list('repos/' + owner + '/' + repo.name + '/commits?per_page=100&author=' + owner);
+    for (const entry of commits) {
+      const date = entry.commit?.committer?.date;
+      if (!date || !Number.isFinite(Date.parse(date))) throw new Error('Invalid public commit date');
+      dates.push(date);
     }
   }
-`;
-
-const contributedReposQuery = (login) => `
-  query {
-    user(login: "${login}") {
-      repositoriesContributedTo(last: 100, includeUserRepositories: true) {
-        nodes {
-          isFork
-          name
-          owner {
-            login
-          }
-        }
-      }
-    }
-  }
-`;
-
-const commitDatesQuery = (id, owner, name, branch) => `
-  query {
-    repository(owner: "${owner}", name: "${name}") {
-      ref(qualifiedName: "${branch}") {
-        target {
-          ... on Commit {
-            history(first: 100, author: {id: "${id}"}) {
-              nodes {
-                committedDate
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-`;
-
-// ---------- collection ----------
-async function fetchRepos(login) {
-  const data = await graphql(contributedReposQuery(login));
-  return data.user.repositoriesContributedTo.nodes
-    .filter((repo) => !repo.isFork)
-    .map((repo) => ({name: repo.name, owner: repo.owner.login}));
-}
-
-async function fetchDates(id, {owner, name}) {
-  for (const branch of BRANCHES) {
-    const data = await graphql(commitDatesQuery(id, owner, name, branch)).catch((error) => {
-      console.error('Could not read repository history');
-      return null;
-    });
-    const nodes = data?.repository?.ref?.target?.history?.nodes ?? [];
-    if (nodes.length) return nodes.map((node) => node.committedDate);
-  }
-  return [];
+  if (!dates.length) throw new Error('No public commit timestamps returned');
+  return dates;
 }
 
 function localHour(committedDate) {
@@ -112,15 +69,11 @@ function bucketize(dates) {
   return BUCKETS.map(({key, range}) => ({key, range, commits: counts.get(key)}));
 }
 
-const {login, id} = (await graphql(profileQuery)).user;
-const repos = await fetchRepos(login);
-console.log(`collecting commit timestamps from ${repos.length} repositories as ${login}`);
-
-const dates = (await Promise.all(repos.map((repo) => fetchDates(id, repo)))).flat();
-if (!dates.length) throw new Error('No public commit timestamps returned');
+const dates = await publicDates();
 const buckets = bucketize(dates);
 const commits = {
   timezone,
+  sample: 'public-default-branches',
   generated: new Date().toISOString().slice(0, 10),
   total: dates.length,
   buckets,

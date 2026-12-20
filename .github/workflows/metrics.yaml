@@ -6,15 +6,21 @@ on:
   workflow_dispatch:
   push: {branches: ["main"]}
 
+permissions: {}
+
 jobs:
   github-metrics:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
     - name: Recent activity
-      uses: lowlighter/metrics@v3.34
+      uses: lowlighter/metrics@65836723097537a54cd8eb90f61839426b4266b6  # v3.34
       with:
         filename: metrics/github-metrics.svg
-        token: ${{ secrets.METRICS_TOKEN }}
+        token: ${{ github.token }}
+        output_action: ${{ github.ref == 'refs/heads/main' && 'commit' || 'none' }}
         user: lpsm-dev
         template: terminal
         base: header, activity, repositories, metadata
@@ -34,4 +40,22 @@ jobs:
         plugin_repositories_starred: 5
         plugin_repositories_order: starred
         plugin_repositories_affiliations: owner
-        plugin_traffic: "yes"
+        plugin_traffic: "no"
+    - name: Verify branch preview
+      if: github.ref != 'refs/heads/main'
+      run: |
+        python3 - <<'PYTHON'
+        from pathlib import Path
+        from xml.etree import ElementTree
+
+        preview = Path("/metrics_renders/metrics/github-metrics.svg")
+        root = ElementTree.parse(preview).getroot()
+        if root.tag != "{http://www.w3.org/2000/svg}svg" or not len(root):
+            raise SystemExit("Metrics did not produce a populated SVG")
+        text = " ".join(root.itertext()).lower()
+        errors = ("bad credentials", "resource not accessible", "insufficient token scopes")
+        if any(error in text for error in errors):
+            raise SystemExit("GitHub rejected a metrics query")
+        if not all(key in text for key in ("lpsm-dev", "repositories", "commits")):
+            raise SystemExit("Metrics is missing public profile data")
+        PYTHON

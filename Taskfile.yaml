@@ -50,8 +50,9 @@ tasks:
   test:
     desc: Run project checks
     cmds:
+    - python3 -B .github/actions/propose-generated/test-propose.py
     - node scripts/render.mjs --check
-    - node --test examples/cloud-cost/review.test.mjs
+    - node --test examples/cloud-cost/review.test.mjs scripts/commits.test.mjs
 
   check:
     desc: Verify the working tree and run project checks

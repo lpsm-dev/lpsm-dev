@@ -140,7 +140,7 @@ evening  18h-24h    784 commits  ███████▍░░░░░░░�
 night      0h-6h    428 commits  ████░░░░░░░░░░░░░░░░░   19.3%
 ```
 
-<samp>2214 commits · America/Sao_Paulo · updated 2026-11-06</samp>
+<samp>2214 commits ·  America/Sao_Paulo · updated 2026-11-06</samp>
 <!-- gen:commits:end -->
 
 <img src="./metrics/github-metrics.svg" alt="GitHub metrics" width="450">

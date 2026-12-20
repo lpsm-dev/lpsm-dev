@@ -74,7 +74,7 @@ function renderCommits() {
     ...lines,
     '```',
     '',
-    `<samp>${commits.total} commits · ${commits.timezone} · updated ${commits.generated}</samp>`,
+    `<samp>${commits.total} commits · ${commits.sample === 'public-default-branches' ? 'up to 100 per active public repository · ' : ''} ${commits.timezone} · updated ${commits.generated}</samp>`,
   ].join('\n');
 }
 

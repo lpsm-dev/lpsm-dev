@@ -1,27 +1,28 @@
 {
   "timezone": "America/Sao_Paulo",
-  "generated": "2026-11-06",
-  "total": 2214,
+  "sample": "public-default-branches",
+  "generated": "2026-12-20",
+  "total": 808,
   "buckets": [
     {
       "key": "morning",
       "range": "6h-12h",
-      "commits": 562
+      "commits": 123
     },
     {
       "key": "daytime",
       "range": "12h-18h",
-      "commits": 440
+      "commits": 217
     },
     {
       "key": "evening",
       "range": "18h-24h",
-      "commits": 784
+      "commits": 282
     },
     {
       "key": "night",
       "range": "0h-6h",
-      "commits": 428
+      "commits": 186
     }
   ]
 }

@@ -9,6 +9,16 @@ on:
         type: string
         default: base
         required: false
+      validate-commits:
+        description: Require Conventional Commit subjects on all pull request commits
+        type: boolean
+        default: false
+        required: false
+      test-affected:
+        description: Run the caller's gate:changed task against the pull request base
+        type: boolean
+        default: false
+        required: false
 
 permissions: {}
 
@@ -58,6 +68,43 @@ jobs:
             2114c9dea2844dce6d0ee2d792a9aae846be8cf53d5b19dc2988b5a0e8fec26e linux-amd64/helm
         fi
         echo "$tools" >> "$GITHUB_PATH"
+    - name: Check pull request commits for secrets
+      if: github.event_name == 'pull_request'
+      shell: bash
+      env:
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      run: |
+        set -euo pipefail
+        for sha in "$BASE_SHA" "$HEAD_SHA"; do
+          if [[ ! "$sha" =~ ^[0-9a-f]{40}$ ]] || [[ "$(git cat-file -t "$sha" 2>/dev/null)" != commit ]]; then
+            echo 'The pull request base and head must be existing full commit SHAs' >&2
+            exit 1
+          fi
+        done
+        gitleaks git --redact --no-banner --log-opts="$BASE_SHA..$HEAD_SHA" .
+    - name: Validate pull request commit subjects
+      if: github.event_name == 'pull_request' && inputs.validate-commits
+      shell: bash
+      env:
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      run: |
+        set -euo pipefail
+        commits=$(git rev-list "$BASE_SHA..$HEAD_SHA")
+        if [[ -z "$commits" ]]; then
+          echo 'The pull request has no commits to validate' >&2
+          exit 1
+        fi
+        pattern='^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([A-Za-z0-9][A-Za-z0-9._/-]*\))?!?: [^[:space:]].*$'
+        while IFS= read -r commit; do
+          message=$(git show --no-patch --format=%B "$commit")
+          subject=${message%%$'\n'*}
+          if [[ ! "$subject" =~ $pattern ]]; then
+            printf 'Commit %s must use a Conventional Commit subject (type(scope)!: description)\n' "$commit" >&2
+            exit 1
+          fi
+        done <<< "$commits"
     - name: Set up Go
       if: inputs.profile == 'go'
       uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5  # v7.1.0
@@ -78,11 +125,11 @@ jobs:
         python3 -m venv "$RUNNER_TEMP/check-venv"
         "$RUNNER_TEMP/check-venv/bin/python" -m pip install --only-binary=:all: -r requirements.txt
         echo "$RUNNER_TEMP/check-venv/bin" >> "$GITHUB_PATH"
-    - name: Check pull request commits for secrets
-      if: github.event_name == 'pull_request'
-      env:
-        BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-      run: gitleaks git --redact --no-banner --log-opts="$BASE_SHA..$HEAD_SHA" .
     - name: Run repository checks
       run: task check
+    - name: Run affected checks
+      if: github.event_name == 'pull_request' && inputs.test-affected
+      shell: bash
+      env:
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      run: task gate:changed -- --base "$BASE_SHA"

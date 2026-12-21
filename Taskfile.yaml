@@ -59,6 +59,7 @@ tasks:
   check:
     desc: Verify the working tree and run project checks
     cmds:
+    - actionlint .github/workflows/_ci.yaml
     - python3 -I .github/tests/test-commit-checks.py
     - git diff --check
     - task: staged

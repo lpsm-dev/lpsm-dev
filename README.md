@@ -134,13 +134,13 @@ When I built drprune, I needed to see every version of a container image. The Gi
 
 <!-- gen:commits:start -->
 ```text
-morning   6h-12h    123 commits  ███▏░░░░░░░░░░░░░░░░░   15.2%
-daytime  12h-18h    217 commits  █████▋░░░░░░░░░░░░░░░   26.9%
-evening  18h-24h    282 commits  ███████▎░░░░░░░░░░░░░   34.9%
-night      0h-6h    186 commits  ████▊░░░░░░░░░░░░░░░░   23.0%
+morning   6h-12h     92 commits  ███░░░░░░░░░░░░░░░░░░   14.5%
+daytime  12h-18h    154 commits  █████░░░░░░░░░░░░░░░░   24.3%
+evening  18h-24h    226 commits  ███████▍░░░░░░░░░░░░░   35.6%
+night      0h-6h    162 commits  █████▎░░░░░░░░░░░░░░░   25.6%
 ```
 
-<samp>808 commits · up to 100 per active public repository ·  America/Sao_Paulo · updated 2026-12-20</samp>
+<samp>634 commits · up to 100 per active public repository ·  America/Sao_Paulo · updated 2026-12-22</samp>
 <!-- gen:commits:end -->
 
 <img src="./metrics/github-metrics.svg" alt="GitHub metrics" width="450">

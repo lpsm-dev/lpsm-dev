@@ -13,12 +13,11 @@ I'm Lucca Matos, a Cloud Operations Lead based in Brazil. I build platforms that
 
 <!-- START_TABLE_OF_CONTENTS -->
 
-1\. [Lucca Matos](#lucca-matos)<br>
-&nbsp;&nbsp;&nbsp;1\.1. [1. Should an AI agent scale down checkout?](#1-should-an-ai-agent-scale-down-checkout)<br>
-&nbsp;&nbsp;&nbsp;1\.2. [2. What I build](#2-what-i-build)<br>
-&nbsp;&nbsp;&nbsp;1\.3. [3. Platform tools](#3-platform-tools)<br>
-&nbsp;&nbsp;&nbsp;1\.4. [4. Credentials](#4-credentials)<br>
-&nbsp;&nbsp;&nbsp;1\.5. [5. Outside work](#5-outside-work)<br>
+[1. Should an AI agent scale down checkout?](#1-should-an-ai-agent-scale-down-checkout)<br>
+[2. What I build](#2-what-i-build)<br>
+[3. Platform tools](#3-platform-tools)<br>
+[4. Credentials](#4-credentials)<br>
+[5. Outside work](#5-outside-work)<br>
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

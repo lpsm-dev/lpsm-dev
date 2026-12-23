@@ -1,3 +1,6 @@
+<!-- BEGIN_DOCS -->
+<a name="readme-top"></a>
+
 # Lucca Matos
 
 <samp>Cloud Operations Lead · Platform Engineering · AI Engineering</samp>
@@ -8,13 +11,25 @@ I'm Lucca Matos, a Cloud Operations Lead based in Brazil. I build platforms that
 
 [Engineering notes in Portuguese](https://lpsm.dev/) · [Ask a question](https://github.com/lpsm-dev/lpsm-dev/issues/new) · [Credentials](https://www.credly.com/users/lucca-matos)
 
-## Should an AI agent scale down checkout?
+<!-- START_TABLE_OF_CONTENTS -->
+
+[1. Should an AI agent scale down checkout?](#1-should-an-ai-agent-scale-down-checkout)<br>
+[2. What I build](#2-what-i-build)<br>
+[3. Platform tools](#3-platform-tools)<br>
+[4. Credentials](#4-credentials)<br>
+[5. Outside work](#5-outside-work)<br>
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- END_TABLE_OF_CONTENTS -->
+
+## 1. Should an AI agent scale down checkout?
 
 The cloud bill rose 40%. Orders doubled. Each order now costs 30% less. Can checkout handle peak traffic with fewer replicas? The bill alone cannot tell us.
 
 [Run the four offline tests](https://github.com/lpsm-dev/lpsm-dev/tree/main/examples/cloud-cost) to see how a platform can let an agent compare costs while leaving capacity changes to the service owner. [Leia o artigo em português](https://lpsm.dev/blogs/onde-o-agente-para/).
 
-## What I build
+## 2. What I build
 
 <!-- gen:focus:start -->
 - I build tools that route incident evidence to the team responsible for the service.
@@ -22,7 +37,7 @@ The cloud bill rose 40%. Orders doubled. Each order now costs 30% less. Can chec
 - I test whether coding assistants follow the instructions and permissions engineers give them.
 <!-- gen:focus:end -->
 
-## Platform tools
+## 3. Platform tools
 
 When I built drprune, I needed to see every version of a container image. The GitHub SDK exposed only the first page. I [contributed pagination support to google/go-github](https://github.com/google/go-github/pull/2250) so other tools could retrieve the full inventory too.
 
@@ -37,7 +52,7 @@ When I built drprune, I needed to see every version of a container image. The Gi
 
 [How to reproduce the examples and check profile changes](CONTRIBUTING.md)
 
-## Credentials
+## 4. Credentials
 
 <!-- gen:certifications:start -->
 <samp>28 verified badges on [credly](https://www.credly.com/users/lucca-matos)</samp>
@@ -134,23 +149,27 @@ When I built drprune, I needed to see every version of a container image. The Gi
 
 <!-- gen:commits:start -->
 ```text
-morning   6h-12h     92 commits  ███░░░░░░░░░░░░░░░░░░   14.5%
+morning   6h-12h     91 commits  ███░░░░░░░░░░░░░░░░░░   14.3%
 daytime  12h-18h    154 commits  █████░░░░░░░░░░░░░░░░   24.3%
 evening  18h-24h    226 commits  ███████▍░░░░░░░░░░░░░   35.6%
-night      0h-6h    162 commits  █████▎░░░░░░░░░░░░░░░   25.6%
+night      0h-6h    164 commits  █████▍░░░░░░░░░░░░░░░   25.8%
 ```
 
-<samp>634 commits · up to 100 per active public repository ·  America/Sao_Paulo · updated 2026-12-22</samp>
+<samp>635 commits · up to 100 per active public repository ·  America/Sao_Paulo · updated 2026-12-23</samp>
 <!-- gen:commits:end -->
 
 <img src="./metrics/github-metrics.svg" alt="GitHub metrics" width="450">
 
 </details>
 
-## Outside work
+## 5. Outside work
 
 <!-- gen:interests:start -->
 <samp>Adventure sports · Anime · Camping · Music · Craft beer · Travel</samp>
 <!-- gen:interests:end -->
 
 My terminal résumé is available via `npx lpsm-dev`.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- END_DOCS -->

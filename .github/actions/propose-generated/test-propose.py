@@ -13,6 +13,8 @@ class Publishing(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.addCleanup(os.chdir, original)
+        git_env = {key: os.environ.pop(key) for key in list(os.environ) if key.startswith("GIT_")}
+        self.addCleanup(os.environ.update, git_env)
         os.chdir(temp.name)
         p.git("init", "-b", "main")
         p.git("-c", "user.name=Test", "-c", "user.email=test@example.org", "commit", "--allow-empty", "-m", "base")
@@ -63,6 +65,14 @@ class Publishing(unittest.TestCase):
                                [{"state": "closed", "merged_at": "merged"}]]
             with self.assertRaises(SystemExit):
                 p.propose("changelog", True, self.env)
+
+    def test_fixture_ignores_an_inherited_git_dir(self):
+        caller = Path(__file__).resolve().parents[3]
+        if not (caller / ".git").exists():
+            self.skipTest("fixture isolation is checked from a git checkout")
+        head = p.command("git", "-C", str(caller), "rev-parse", "HEAD")
+        self.assertTrue((Path.cwd() / ".git").exists())
+        self.assertEqual(p.command("git", "-C", str(caller), "rev-parse", "HEAD"), head)
 
     def test_workflows(self):
         workflows = Path(__file__).resolve().parents[2] / "workflows"

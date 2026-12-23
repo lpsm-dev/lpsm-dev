@@ -68,11 +68,23 @@ class Publishing(unittest.TestCase):
 
     def test_fixture_ignores_an_inherited_git_dir(self):
         caller = Path(__file__).resolve().parents[3]
-        if not (caller / ".git").exists():
+        git_dir = caller / ".git"
+        if not git_dir.exists():
             self.skipTest("fixture isolation is checked from a git checkout")
         head = p.command("git", "-C", str(caller), "rev-parse", "HEAD")
-        self.assertTrue((Path.cwd() / ".git").exists())
-        self.assertEqual(p.command("git", "-C", str(caller), "rev-parse", "HEAD"), head)
+        resolved = p.command("git", "-C", str(caller), "rev-parse", "--absolute-git-dir")
+        previous = {key: os.environ.get(key) for key in ("GIT_DIR", "GIT_WORK_TREE")}
+        os.environ["GIT_DIR"] = resolved
+        os.environ["GIT_WORK_TREE"] = str(caller)
+        try:
+            self.setUp()
+            self.assertEqual(p.command("git", "-C", str(caller), "rev-parse", "HEAD"), head)
+        finally:
+            for key, value in previous.items():
+                if value is None:
+                    os.environ.pop(key, None)
+                else:
+                    os.environ[key] = value
 
     def test_workflows(self):
         workflows = Path(__file__).resolve().parents[2] / "workflows"

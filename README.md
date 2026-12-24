@@ -11,6 +11,8 @@ I'm Lucca Matos, a Cloud Operations Lead based in Brazil. I build platforms that
 
 [Engineering notes in Portuguese](https://lpsm.dev/) · [Ask a question](https://github.com/lpsm-dev/lpsm-dev/issues/new) · [Credentials](https://www.credly.com/users/lucca-matos)
 
+[![CI](https://github.com/lpsm-dev/lpsm-dev/actions/workflows/_ci.yaml/badge.svg)](https://github.com/lpsm-dev/lpsm-dev/actions/workflows/_ci.yaml)
+
 <!-- START_TABLE_OF_CONTENTS -->
 
 [1. Should an AI agent scale down checkout?](#1-should-an-ai-agent-scale-down-checkout)<br>
@@ -18,8 +20,6 @@ I'm Lucca Matos, a Cloud Operations Lead based in Brazil. I build platforms that
 [3. Platform tools](#3-platform-tools)<br>
 [4. Credentials](#4-credentials)<br>
 [5. Outside work](#5-outside-work)<br>
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 <!-- END_TABLE_OF_CONTENTS -->
 

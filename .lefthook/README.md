@@ -1,6 +1,6 @@
 # Local checks
 
-Install Task, Lefthook, Gitleaks, Python 3, Node.js and yamllint on PATH.
+Install Task, Lefthook, Gitleaks, Python 3, Node.js, yamllint and actionlint on PATH.
 
 Review existing Git hooks first. Preserve personal scripts and retire any
 old framework launcher before running `task setup` in this checkout.

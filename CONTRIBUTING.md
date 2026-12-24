@@ -17,7 +17,7 @@ A suíte deve passar e o segundo comando deve sair sem diferenças. Se o custo t
 
 Para revisar os exemplos, comece pela [política de ferramentas](examples/cloud-cost/review.mjs). Mantenha separados o cálculo do custo e a autorização para agir sobre o serviço.
 
-Instale Task, Lefthook, Gitleaks, Python 3, yamllint e Node.js. Execute `task setup` ou o alias `task hooks` em cada clone. O Lefthook roda `task staged` e valida a mensagem com Git e Python. Antes do push, verifica as mensagens dos commits enviados ao destino e executa `task check`. Se faltar histórico, busque as referências do destino e tente novamente.
+Instale Task, Lefthook, Gitleaks, Python 3, yamllint, actionlint e Node.js. Execute `task setup` ou o alias `task hooks` em cada clone. O Lefthook roda `task staged` e valida a mensagem com Git e Python. Antes do push, verifica as mensagens dos commits enviados ao destino e executa `task check`. Se faltar histórico, busque as referências do destino e tente novamente.
 
 Execute `task gate:changed` para conferir o diff desde a base comum com `origin/main` e rodar todas as verificações do projeto. No pull request, o CI verifica as mensagens e executa o mesmo comando com o SHA da base.
 

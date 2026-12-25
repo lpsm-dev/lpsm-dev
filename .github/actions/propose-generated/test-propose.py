@@ -103,7 +103,7 @@ class Publishing(unittest.TestCase):
         runner = Path(__file__).resolve().parents[3] / "scripts/run-metrics.sh"
         script = runner.read_text()
         self.assertIn("PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true", script)
-        self.assertIn("npm ci --omit=dev --omit=optional --ignore-scripts --no-audit --no-fund", script)
+        self.assertIn("npm ci --omit=dev --ignore-scripts --no-audit --no-fund", script)
         self.assertIn("npm rebuild sharp --foreground-scripts", script)
 
 

@@ -30,9 +30,10 @@ if ! node -e "require(process.argv[1])" "$src/node_modules/sharp" >/dev/null 2>&
   echo "metrics: installing renderer modules"
   (
     cd "$src"
-    # Skip optional native addons the SVG path does not load. Sharp still
-    # needs its platform binary, rebuilt after the ignore-scripts install.
-    stdbuf -oL -eL npm ci --omit=dev --omit=optional --ignore-scripts --no-audit --no-fund
+    # Keep optional JS packages the action imports at startup. Skip install
+    # scripts so canvas and libxmljs2 do not compile. Sharp still needs its
+    # platform binary, rebuilt after the ignore-scripts install.
+    stdbuf -oL -eL npm ci --omit=dev --ignore-scripts --no-audit --no-fund
     stdbuf -oL -eL npm rebuild sharp --foreground-scripts
   )
 fi

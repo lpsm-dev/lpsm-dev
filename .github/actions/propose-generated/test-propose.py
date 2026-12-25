@@ -94,6 +94,16 @@ class Publishing(unittest.TestCase):
                 self.assertIn(required, text)
             for forbidden in ("git push", "[skip ci]", "METRICS_TOKEN", "&& 'commit'"):
                 self.assertNotIn(forbidden, text)
+        metrics = (workflows / "metrics.yaml").read_text()
+        self.assertIn("65836723097537a54cd8eb90f61839426b4266b6", metrics)
+        self.assertIn("scripts/run-metrics.sh", metrics)
+        self.assertIn("/renders/metrics/github-metrics.svg", metrics)
+        self.assertNotIn("ubuntu-latest", metrics)
+        self.assertNotIn("lowlighter/metrics@", metrics)
+        runner = Path(__file__).resolve().parents[3] / "scripts/run-metrics.sh"
+        script = runner.read_text()
+        self.assertIn("PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true", script)
+        self.assertIn("npm ci --omit=dev --no-audit --no-fund", script)
 
 
 if __name__ == "__main__":

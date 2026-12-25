@@ -100,7 +100,7 @@ class Publishing(unittest.TestCase):
         self.assertIn("/renders/metrics/github-metrics.svg", metrics)
         self.assertNotIn("ubuntu-latest", metrics)
         self.assertNotIn("lowlighter/metrics@", metrics)
-        self.assertNotIn("setup-node", metrics)
+        self.assertIn("actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce", metrics)
         runner = Path(__file__).resolve().parents[3] / "scripts/run-metrics.sh"
         script = runner.read_text()
         self.assertIn("PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true", script)

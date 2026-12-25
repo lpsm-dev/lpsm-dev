@@ -36,6 +36,10 @@ jobs:
         ref: 65836723097537a54cd8eb90f61839426b4266b6  # v3.34
         path: .metrics-src
         persist-credentials: false
+    - name: Setup node
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
+      with:
+        node-version: 22
     - name: Restore metrics modules
       uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25  # v5.1.0
       with:

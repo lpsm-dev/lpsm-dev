@@ -56,7 +56,10 @@ import sys
 from pathlib import Path
 
 text = Path(sys.argv[1]).read_text()
+skip = {"config_presets", "steps"}
 for key in re.findall(r"^  ([a-z0-9_]+):\s*$", text, re.M):
+    if key in skip:
+        continue
     env = "INPUT_" + key.upper()
     if env not in os.environ:
         print(f"{env}=<default-value>")

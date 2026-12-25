@@ -42,6 +42,27 @@ echo "metrics: preparing /renders"
 sudo mkdir -p /renders
 sudo chown "$(id -u):$(id -g)" /renders
 
+echo "metrics: applying action input defaults"
+# core.getInput returns "" for unset variables. The renderer treats only
+# "<default-value>" as unspecified, so an empty boolean becomes the raw
+# default string "no", which is truthy and enables mocks, dry-run and plugins.
+while IFS= read -r assignment; do
+  export "$assignment"
+done < <(
+  python3 - "$src/action.yml" <<'PYTHON'
+import os
+import re
+import sys
+from pathlib import Path
+
+text = Path(sys.argv[1]).read_text()
+for key in re.findall(r"^  ([a-z0-9_]+):\s*$", text, re.M):
+    env = "INPUT_" + key.upper()
+    if env not in os.environ:
+        print(f"{env}=<default-value>")
+PYTHON
+)
+
 echo "metrics: rendering"
 cd "$src"
 stdbuf -oL -eL node source/app/action/index.mjs

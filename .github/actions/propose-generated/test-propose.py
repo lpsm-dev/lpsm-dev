@@ -105,6 +105,8 @@ class Publishing(unittest.TestCase):
         self.assertIn("PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true", script)
         self.assertIn("npm ci --omit=dev --ignore-scripts --no-audit --no-fund", script)
         self.assertIn("npm rebuild sharp --foreground-scripts", script)
+        self.assertIn("INPUT_", script)
+        self.assertIn("<default-value>", script)
 
 
 if __name__ == "__main__":

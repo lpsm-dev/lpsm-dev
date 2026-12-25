@@ -24,18 +24,23 @@ fi
 
 export PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
 export PUPPETEER_BROWSER_PATH=$chrome
+echo "metrics: using Chrome at $chrome"
 
 if ! node -e "require(process.argv[1])" "$src/node_modules/sharp" >/dev/null 2>&1; then
+  echo "metrics: installing renderer modules"
   (
     cd "$src"
-    # Native addons (sharp) need install scripts. Chromium stays skipped
-    # because the runner image already provides Chrome.
-    npm ci --omit=dev --no-audit --no-fund
+    # Skip optional native addons the SVG path does not load. Sharp still
+    # needs its platform binary, rebuilt after the ignore-scripts install.
+    stdbuf -oL -eL npm ci --omit=dev --omit=optional --ignore-scripts --no-audit --no-fund
+    stdbuf -oL -eL npm rebuild sharp --foreground-scripts
   )
 fi
 
+echo "metrics: preparing /renders"
 sudo mkdir -p /renders
 sudo chown "$(id -u):$(id -g)" /renders
 
+echo "metrics: rendering"
 cd "$src"
-node source/app/action/index.mjs
+stdbuf -oL -eL node source/app/action/index.mjs

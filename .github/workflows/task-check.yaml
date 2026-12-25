@@ -35,6 +35,11 @@ jobs:
       with:
         persist-credentials: false
         fetch-depth: 0
+    - name: Restore verified tool cache
+      uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25  # v5.1.0
+      with:
+        path: ${{ runner.temp }}/task-check-assets
+        key: task-check-verified-${{ inputs.profile }}-task-3.55.0-gitleaks-8.30.1-actionlint-1.7.12-tofu-1.10.7-helm-3.19.2
     - name: Install verified Linux tools
       shell: bash
       env:
@@ -46,12 +51,21 @@ jobs:
           *) echo "Unknown tool profile" >&2; exit 1 ;;
         esac
         tools=$(mktemp -d "$RUNNER_TEMP/check.XXXXXX")
+        cache="$RUNNER_TEMP/task-check-assets"
+        mkdir -p "$cache"
         cd "$tools"
         install_tool() {
           local url=$1 sha=$2 member=$3
-          curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 "$url" -o release.tar.gz
-          echo "$sha  release.tar.gz" | sha256sum --check -
-          tar -xOzf release.tar.gz "$member" > "${member##*/}"
+          local archive="$cache/$sha.tar.gz"
+          if [[ -f "$archive" && ! -L "$archive" ]] && echo "$sha  $archive" | sha256sum --check --status; then
+            :
+          else
+            curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 "$url" -o "$archive.part"
+            echo "$sha  $archive.part" | sha256sum --check -
+            mv "$archive.part" "$archive"
+          fi
+          echo "$sha  $archive" | sha256sum --check -
+          tar -xOzf "$archive" "$member" > "${member##*/}"
           chmod 755 "${member##*/}"
         }
         install_tool https://github.com/go-task/task/releases/download/v3.55.0/task_linux_amd64.tar.gz \
@@ -110,13 +124,21 @@ jobs:
       uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5  # v7.1.0
       with:
         go-version-file: go.mod
-        cache: false
+        cache: true
     - name: Set up Node.js
       if: inputs.profile == 'node'
       uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
       with:
         node-version: '22'
-        package-manager-cache: false
+        package-manager-cache: true
+    - name: Restore pip cache
+      if: inputs.profile == 'python'
+      uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25  # v5.1.0
+      with:
+        path: ~/.cache/pip
+        key: task-check-pip-${{ hashFiles('requirements.txt') }}
+        restore-keys: |
+          task-check-pip-
     - name: Prepare Python dependencies
       if: inputs.profile == 'python'
       shell: bash

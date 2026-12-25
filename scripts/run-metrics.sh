@@ -9,6 +9,11 @@ if [[ ! -f "$src/source/app/action/index.mjs" || ! -f "$src/package-lock.json" ]
   echo "METRICS_SRC is not a metrics checkout" >&2
   exit 1
 fi
+if ! command -v node >/dev/null || ! command -v npm >/dev/null; then
+  echo "Node.js and npm are required on the runner" >&2
+  exit 1
+fi
+echo "metrics: node $(node -v) npm $(npm -v)"
 
 chrome=""
 for candidate in /usr/bin/google-chrome /usr/bin/google-chrome-stable /usr/bin/chromium-browser /usr/bin/chromium; do

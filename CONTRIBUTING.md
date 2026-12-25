@@ -23,7 +23,7 @@ O workflow [Metrics](.github/workflows/metrics.yaml) gera `metrics/github-metric
 
 O job executa o renderer [lowlighter/metrics](https://github.com/lowlighter/metrics) no SHA `65836723097537a54cd8eb90f61839426b4266b6` com Node.js 22. A action oficial baixa uma imagem Docker de cerca de 850MB em cada execução. O script [scripts/run-metrics.sh](scripts/run-metrics.sh) instala as dependências com `npm ci --ignore-scripts`, recompila só o `sharp` e usa o Chrome do runner. O download do Chromium do Puppeteer fica desligado.
 
-Instale Task, Lefthook, Gitleaks, Python 3, yamllint e Node.js. Execute `task setup` ou o alias `task hooks` em cada clone. O Lefthook roda `task staged` e valida a mensagem com Git e Python. Antes do push, verifica as mensagens dos commits enviados ao destino e executa `task check`. Se faltar histórico, busque as referências do destino e tente novamente.
+Instale Task, Lefthook, Gitleaks, Python 3, yamllint, actionlint e Node.js. Execute `task setup` ou o alias `task hooks` em cada clone. O Lefthook roda `task staged` e valida a mensagem com Git e Python. Antes do push, verifica as mensagens dos commits enviados ao destino e executa `task check`. Se faltar histórico, busque as referências do destino e tente novamente.
 
 Execute `task gate:changed` para conferir o diff desde a base comum com `origin/main` e rodar todas as verificações do projeto. No pull request, o CI verifica as mensagens e executa o mesmo comando com o SHA da base.
 
